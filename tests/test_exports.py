@@ -26,7 +26,11 @@ def sample_job_id():
     for j in listing:
         if j.get("suspects", 0) > 0:
             return j["job_id"]
-    return listing[0]["job_id"]
+    if listing:
+        return listing[0]["job_id"]
+    from app import pipeline
+    res = pipeline.run(scene_id="gom_mc20_chronic_slick")
+    return res["job_id"]
 
 
 @pytest.fixture
